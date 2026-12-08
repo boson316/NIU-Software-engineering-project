@@ -37,6 +37,7 @@ function renderScoreboard() {
     score.querySelector("strong").textContent = t.score;
     score.querySelector("p").textContent = "勝局 "+t.wins;
     const plus = button(t.name+" +1", () => point(index), "primary");
+    plus.disabled = game.finished;
     const actions = document.createElement("div");
     actions.className = "actions";
     actions.append(plus);
