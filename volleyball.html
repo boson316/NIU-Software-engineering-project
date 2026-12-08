@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-Hant"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>排球賽務台</title>
+<link rel="stylesheet" href="volleyball.css">
+<header><strong><span class="mark" aria-hidden="true">🏐</span>排球賽務台</strong><span>軟體工程期末專案</span></header>
+<main>
+<section id="setup"><div class="hero"><div class="eyebrow">VOLLEYBALL MATCH DESK</div><h1>排球賽務台</h1><p>設定隊伍與名單，開始記錄場上每一分。</p></div>
+<div id="teams" class="teams"></div>
+<div class="controls"><fieldset><legend>比賽賽制</legend><label class="radio"><input type="radio" name="mode" value="3" checked>三局兩勝</label> <label class="radio"><input type="radio" name="mode" value="5">五局三勝</label></fieldset><div class="actions"><button id="demo">載入示範隊伍</button><button id="start" class="primary">開始比賽</button></div></div></section>
+<section id="saved-matches">
+<div class="actions bar"><button id="manage-rosters">管理已儲存名單</button></div>
+<section class="history card"><h2>未完成比賽</h2><div id="active-matches"></div></section>
+<section class="history card"><h2>歷史戰績</h2><div id="past-matches"></div></section>
+</section>
+<section id="match" hidden><div class="topline"><h1>比賽紀錄</h1><button id="back">返回隊伍設定</button></div><p id="save-status" role="status"></p><div class="board"><h2 id="round"></h2><div id="scores" class="pair" aria-live="polite"></div></div>
+<div class="topline"><h2>場上六人站位</h2><p class="muted">點位編輯球員與攔中，中央為球網。</p></div><div id="court" class="court"></div>
+<div class="actions bar"><button id="serve">切換發球權</button><button id="swap">手動換邊</button><button id="undo">還原上一步</button></div><section class="history card" id="history" hidden><h2>各局比分</h2><ul id="history-list"></ul></section>
+<section class="history card"><h2>換人與暫停紀錄</h2><ul id="match-events"></ul></section>
+</section><p id="status" role="status"></p></main>
+<dialog id="dialog" aria-labelledby="dialog-title"><h2 id="dialog-title"></h2><div id="dialog-body"></div><div id="dialog-actions" class="actions"></div></dialog>
+<script src="volleyball.js"></script>
+<script src="volleyball-setup.js"></script>
+<script src="volleyball-scoring.js"></script>
+<script src="volleyball-court.js"></script>
+<script src="volleyball-records.js"></script></html>
