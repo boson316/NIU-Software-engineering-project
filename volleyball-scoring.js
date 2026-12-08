@@ -35,4 +35,10 @@ function renderScoreboard() {
     scores.push(score);
   }
   el("scores").replaceChildren(...scores);
+  el("history").hidden = !game.history.length;
+  el("history-list").replaceChildren(...game.history.map((scores, i) => {
+    const item = document.createElement("li");
+    item.textContent = "第 "+(i+1)+" 局　"+game.teams.map((t,j)=>t.name+" "+scores[j]).join(" · ");
+    return item;
+  }));
 }
