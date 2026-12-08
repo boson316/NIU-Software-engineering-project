@@ -10,6 +10,7 @@ function point(index) {
   const other = game.teams[1-index];
   change(() => {
     current.score++;
+    rotateOnSideOut(index);
     if (current.score >= target && current.score-other.score >= 2) {
       current.wins++;
       game.history.push(game.teams.map(t => t.score));
@@ -32,10 +33,11 @@ function renderScoreboard() {
     const t = game.teams[index];
     const score = document.createElement("div");
     score.className = "score";
-    score.innerHTML = '<h3></h3><strong></strong><p></p>';
+    score.innerHTML = '<h3></h3><strong></strong><p></p><span class="serve"></span><br>';
     score.querySelector("h3").textContent = t.name;
     score.querySelector("strong").textContent = t.score;
     score.querySelector("p").textContent = "勝局 "+t.wins;
+    score.querySelector(".serve").textContent = !game.finished && game.serving === index ? "● 發球方" : "";
     const plus = button(t.name+" +1", () => point(index), "primary");
     plus.disabled = game.finished;
     const actions = document.createElement("div");
