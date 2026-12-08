@@ -17,7 +17,9 @@ function point(index) {
 }
 
 function renderScoreboard() {
-  el("round").textContent = "第 "+(game.history.length+1)+" 局";
+  const round = game.pending?.kind === "next" ? "第 "+game.history.length+" 局結束" :
+    "第 "+(game.history.length+1)+" 局 · 25 分";
+  el("round").textContent = round + " · " + (game.mode === 3 ? "三局兩勝" : "五局三勝");
   const scores = [];
   for (const index of game.sides) {
     const t = game.teams[index];
