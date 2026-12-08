@@ -1,7 +1,7 @@
 "use strict";
 
 function point(index) {
-  if (game.pending) return;
+  if (game.finished || game.pending) return;
   const target = 25;
   const current = game.teams[index];
   const other = game.teams[1-index];
@@ -10,14 +10,18 @@ function point(index) {
     if (current.score >= target && current.score-other.score >= 2) {
       current.wins++;
       game.history.push(game.teams.map(t => t.score));
-      game.pending = {kind:"next", team:index};
+      game.finished = current.wins >= Math.ceil(game.mode/2);
+      if (!game.finished) game.pending = {kind:"next", team:index};
     }
   });
-  showPending();
+  if (game.finished) {
+    message("全場比賽結束", current.name+" 獲勝，最終局數 "+game.teams.map(t=>t.wins).join(" 比 ")+"。", [["查看結果", null, "primary"]], true);
+  } else showPending();
 }
 
 function renderScoreboard() {
-  const round = game.pending?.kind === "next" ? "第 "+game.history.length+" 局結束" :
+  const round = game.finished ? "全場比賽結束" :
+    game.pending?.kind === "next" ? "第 "+game.history.length+" 局結束" :
     "第 "+(game.history.length+1)+" 局 · 25 分";
   el("round").textContent = round + " · " + (game.mode === 3 ? "三局兩勝" : "五局三勝");
   const scores = [];
