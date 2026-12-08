@@ -44,7 +44,7 @@ function renderScoreboard() {
     plus.disabled = game.finished;
     const actions = document.createElement("div");
     actions.className = "actions";
-    actions.append(plus);
+    actions.append(plus, createTimeoutButton(index));
     score.append(actions);
     scores.push(score);
   }
