@@ -1,10 +1,19 @@
 "use strict";
 
 function point(index) {
+  if (game.pending) return;
+  const target = 25;
   const current = game.teams[index];
+  const other = game.teams[1-index];
   change(() => {
     current.score++;
+    if (current.score >= target && current.score-other.score >= 2) {
+      current.wins++;
+      game.history.push(game.teams.map(t => t.score));
+      game.pending = {kind:"next", team:index};
+    }
   });
+  showPending();
 }
 
 function renderScoreboard() {
