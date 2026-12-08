@@ -16,6 +16,8 @@ function point(index) {
       game.history.push(game.teams.map(t => t.score));
       game.finished = current.wins >= Math.ceil(game.mode/2);
       if (!game.finished) game.pending = {kind:"next", team:index};
+    } else {
+      requestDecidingSetSwitch(index, finalSet);
     }
   });
   if (game.finished) {
