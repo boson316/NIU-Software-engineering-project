@@ -1,8 +1,11 @@
 "use strict";
 
+function deciding() { return game.history.length === game.mode - 1; }
+
 function point(index) {
   if (game.finished || game.pending) return;
-  const target = 25;
+  const finalSet = deciding();
+  const target = finalSet ? 15 : 25;
   const current = game.teams[index];
   const other = game.teams[1-index];
   change(() => {
@@ -22,7 +25,7 @@ function point(index) {
 function renderScoreboard() {
   const round = game.finished ? "全場比賽結束" :
     game.pending?.kind === "next" ? "第 "+game.history.length+" 局結束" :
-    "第 "+(game.history.length+1)+" 局 · 25 分";
+    "第 "+(game.history.length+1)+" 局 · "+(deciding() ? "決勝局 · 15 分" : "25 分");
   el("round").textContent = round + " · " + (game.mode === 3 ? "三局兩勝" : "五局三勝");
   const scores = [];
   for (const index of game.sides) {
